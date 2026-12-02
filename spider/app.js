@@ -121,7 +121,7 @@ async function apiMovil(ruta, cuerpo) {
   if (ruta === '/api/catalogo') { const r = await fetch('catalogo.json'); return r.json(); }
   if (ruta === '/api/marcas') {
     let m = null; try { m = JSON.parse(localStorage.getItem(CLAVE_MARCAS) || 'null'); } catch (e) {}
-    if (!m) {
+    if (!m || !Object.keys(m.tengo || {}).length) {   // móvil sin marcas todavía: las que vienen con la app
       const r = await fetch('marcas.json').catch(() => null);
       m = r && r.ok ? await r.json() : {tengo: {}, historia: {}, revisar: {}, whakoom: {}};
       MARCA = m; guardarLocal();
